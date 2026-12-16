@@ -1,0 +1,35 @@
+[package]
+name = "pbix-parser"
+description = "Pure-Rust Power BI (.pbix/.pbit/.pbip/.abf) parser and modernization extraction library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = []
+arrow = ["dep:arrow-array", "dep:arrow-schema"]
+parquet = ["arrow", "dep:parquet"]
+
+[dependencies]
+arrow-array = { workspace = true, optional = true }
+arrow-schema = { workspace = true, optional = true }
+ms-abf.workspace = true
+parquet = { workspace = true, optional = true }
+pbix-model.workspace = true
+pbix-report.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+vertipaq.workspace = true
+xpress9.workspace = true
+zip.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true

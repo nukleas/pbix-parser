@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  RUSTDOCFLAGS: "-D warnings"
+
+jobs:
+  check:
+    name: Build, Lint & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - name: Check xpress9 no_std
+        run: cargo check -p xpress9 --no-default-features
+      - name: Check WASM compatibility (default & parquet features)
+        run: |
+          cargo check \
+            -p xpress9 -p ms-abf -p vertipaq -p pbix-model -p pbix-report -p pbix-parser \
+            --target wasm32-unknown-unknown
+          cargo check -p pbix-parser --all-features --target wasm32-unknown-unknown
+      - name: Check feature combinations
+        run: |
+          cargo check -p pbix-parser --no-default-features
+          cargo check -p pbix-parser --features arrow
+          cargo check -p pbix-parser --features parquet
+      - name: Test
+        run: cargo test --workspace --all-features
+      - name: Doc tests
+        run: cargo test --doc --workspace --all-features
+      - name: Docs
+        run: cargo doc --workspace --no-deps --all-features
+
+  audit:
+    name: Pure-Rust, License & Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: bnjbvr/cargo-machete@v0.7.0

@@ -1,0 +1,19 @@
+[package]
+name = "vertipaq"
+description = "Pure-Rust VertiPaq columnar storage decoder (IDF, RLE/bit-packing, hash and Huffman dictionaries)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+ms-abf.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/xpress9",
+    "crates/ms-abf",
+    "crates/vertipaq",
+    "crates/pbix-model",
+    "crates/pbix-report",
+    "crates/pbix-parser",
+    "crates/pbix-parser-cli",
+]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/nukleas/pbix-parser"
+keywords = ["pbix", "powerbi", "vertipaq", "xpress9", "modernization"]
+categories = ["parsing", "encoding", "data-structures"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+significant_drop_tightening = "allow"
+missing_const_for_fn = "allow"
+
+[workspace.dependencies]
+xpress9 = { path = "crates/xpress9", version = "0.1.0" }
+ms-abf = { path = "crates/ms-abf", version = "0.1.0" }
+vertipaq = { path = "crates/vertipaq", version = "0.1.0" }
+pbix-model = { path = "crates/pbix-model", version = "0.1.0" }
+pbix-report = { path = "crates/pbix-report", version = "0.1.0" }
+pbix-parser = { path = "crates/pbix-parser", version = "0.1.0" }
+
+# Strictly pure-Rust third-party dependencies (zero C FFI / *-sys crates)
+arrow-array = { version = "60", default-features = false }
+arrow-schema = { version = "60", default-features = false }
+parquet = { version = "60", default-features = false, features = ["arrow", "snap"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+quick-xml = "0.42"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+clap = { version = "4", features = ["derive"] }

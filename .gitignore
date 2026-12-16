@@ -1,0 +1,23 @@
+/target
+Cargo.lock
+
+# Keep private / proprietary PBIX test files out of version control
+fixtures/private/
+*.pbix
+*.pbit
+*.abf
+*.vpax
+
+# Local parser corpus (see fixtures/corpus/SOURCES.md). Binaries stay untracked.
+fixtures/corpus/**
+!fixtures/corpus/SOURCES.md
+
+# Fuzzing artifacts and local corpora
+fuzz/artifacts/
+fuzz/corpus/
+fuzz/target/
+
+# Local planning notes
+/Rust PBIX crate landscape, gaps and full feature set.md
+
+.DS_Store

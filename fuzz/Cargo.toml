@@ -1,0 +1,43 @@
+[package]
+name = "pbix-parser-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+ms-abf = { path = "../crates/ms-abf" }
+pbix-model = { path = "../crates/pbix-model" }
+vertipaq = { path = "../crates/vertipaq" }
+xpress9 = { path = "../crates/xpress9" }
+
+[[bin]]
+name = "xpress9_datamodel"
+path = "fuzz_targets/xpress9_datamodel.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "abf_archive"
+path = "fuzz_targets/abf_archive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vertipaq_dictionary"
+path = "fuzz_targets/vertipaq_dictionary.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sqlite_tmschema"
+path = "fuzz_targets/sqlite_tmschema.rs"
+test = false
+doc = false
+bench = false

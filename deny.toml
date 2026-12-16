@@ -1,0 +1,65 @@
+# cargo-deny configuration: enforces crates.io-ready pure-Rust discipline,
+# permissive MIT/Apache-compatible licensing, and zero C FFI / *-sys crates.
+
+[graph]
+all-features = true
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+    "wasm32-unknown-unknown",
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+    # Transitive dependency of Apache arrow-array/parquet 60.x (unmaintained notice only, not a vulnerability).
+    { id = "RUSTSEC-2026-0543", reason = "transitive dependency of optional arrow-array/parquet 60.x feature" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.8
+unused-allowed-license = "allow"
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+    "BSL-1.0",
+    "0BSD",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+
+# Strictly ban C toolchains, FFI generators, and native C *-sys libraries
+# to preserve the 100% pure-Rust, WASM-ready guarantee.
+deny = [
+    { crate = "cc", reason = "C compiler invocation breaks pure-Rust / zero-FFI guarantee" },
+    { crate = "bindgen", reason = "C FFI bindings are forbidden in this pure-Rust workspace" },
+    { crate = "cmake", reason = "Native CMake builds are forbidden in this pure-Rust workspace" },
+    { crate = "pkg-config", reason = "System C library linking is forbidden in this pure-Rust workspace" },
+    { crate = "libsqlite3-sys", reason = "Use the pure-Rust SQLite reader in pbix-model instead" },
+    { crate = "rusqlite", reason = "Use the pure-Rust SQLite reader in pbix-model instead" },
+    { crate = "libz-sys", reason = "Use pure-Rust flate2 rust_backend instead of C zlib" },
+    { crate = "zstd-sys", reason = "C zstd is forbidden in this pure-Rust workspace" },
+    { crate = "bzip2-sys", reason = "C bzip2 is forbidden in this pure-Rust workspace" },
+    { crate = "openssl-sys", reason = "C OpenSSL is forbidden in this pure-Rust workspace" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

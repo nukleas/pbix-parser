@@ -1,0 +1,21 @@
+[package]
+name = "pbix-model"
+description = "Pure-Rust Power BI semantic model, TMSCHEMA SQLite, DAX, Power Query M, and data source extractor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

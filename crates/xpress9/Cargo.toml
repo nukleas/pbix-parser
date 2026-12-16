@@ -1,0 +1,18 @@
+[package]
+name = "xpress9"
+description = "Pure-Rust XPress9 decompressor and Power BI DataModel chunk framing reader"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = ["std"]
+std = []
+
+[lints]
+workspace = true

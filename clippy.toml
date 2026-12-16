@@ -1,0 +1,26 @@
+msrv = "1.85"
+cognitive-complexity-threshold = 25
+allow-expect-in-tests = true
+allow-unwrap-in-tests = true
+allow-panic-in-tests = true
+allow-dbg-in-tests = true
+doc-valid-idents = [
+    "XPress9",
+    "XPress8",
+    "VertiPaq",
+    "PowerPivot",
+    "SharePoint",
+    "BigQuery",
+    "DataMashup",
+    "DataModel",
+    "SQLite",
+    "DirectQuery",
+    "DateTime",
+    "OData",
+    "PostgreSQL",
+    "MySQL",
+    "DataLake",
+    "GitHub",
+    "JavaScript",
+    "..",
+]

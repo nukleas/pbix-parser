@@ -1,0 +1,24 @@
+[package]
+name = "pbix-parser-cli"
+description = "Cross-platform CLI for inspecting and extracting Power BI files for open-source modernization"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "pbix-parser"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+clap.workspace = true
+pbix-parser = { workspace = true, features = ["parquet"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "pbix-report"
+description = "Pure-Rust Power BI report layout parser (legacy Report/Layout JSON and modern PBIR) into normalized IR"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+readme.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
