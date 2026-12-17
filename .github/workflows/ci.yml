@@ -10,6 +10,10 @@ env:
   RUSTFLAGS: "-D warnings"
   RUSTDOCFLAGS: "-D warnings"
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   check:
     name: Build, Lint & Test (${{ matrix.os }})
@@ -33,9 +37,7 @@ jobs:
         run: cargo check -p xpress9 --no-default-features
       - name: Check WASM compatibility (default & parquet features)
         run: |
-          cargo check \
-            -p xpress9 -p ms-abf -p vertipaq -p pbix-model -p pbix-report -p pbix-parser \
-            --target wasm32-unknown-unknown
+          cargo check -p xpress9 -p ms-abf -p vertipaq -p pbix-model -p pbix-report -p pbix-parser --target wasm32-unknown-unknown
           cargo check -p pbix-parser --all-features --target wasm32-unknown-unknown
       - name: Check feature combinations
         run: |
