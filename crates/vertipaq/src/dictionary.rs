@@ -150,8 +150,11 @@ fn parse_string_dictionary(cur: &mut Cursor<'_>) -> Result<Dictionary> {
             cur.skip(alloc_size - used_bytes_len)?;
 
             let units: Vec<u16> = used_bytes
-                .chunks_exact(2)
-                .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_le_bytes)
                 .collect();
             let text = String::from_utf16_lossy(&units);
             let mut parts: Vec<String> = text.split('\0').map(ToOwned::to_owned).collect();

@@ -141,14 +141,17 @@ fn decode_layout_text(bytes: &[u8]) -> Result<String> {
 }
 
 fn decode_utf16le(bytes: &[u8]) -> Result<String> {
-    if bytes.len() % 2 != 0 {
+    if !bytes.len().is_multiple_of(2) {
         return Err(Error::InvalidEncoding(
             "odd byte length in UTF-16LE Report/Layout".into(),
         ));
     }
     let units: Vec<u16> = bytes
-        .chunks_exact(2)
-        .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .copied()
+        .map(u16::from_le_bytes)
         .collect();
     String::from_utf16(&units).map_err(|e| Error::InvalidEncoding(e.to_string()))
 }

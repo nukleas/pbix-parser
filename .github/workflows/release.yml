@@ -37,7 +37,7 @@ jobs:
             archive: zip
             bin: pbix-parser.exe
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -61,7 +61,7 @@ jobs:
             "target/${{ matrix.target }}/release/${{ matrix.bin }}", `
             "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE" `
             -DestinationPath "dist/pbix-parser-${{ github.ref_name }}-${{ matrix.target }}.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.target }}
           path: dist/*
@@ -72,7 +72,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: dist
           merge-multiple: true
@@ -80,7 +80,7 @@ jobs:
         working-directory: dist
         run: sha256sum * > SHA256SUMS.txt
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
           files: dist/*

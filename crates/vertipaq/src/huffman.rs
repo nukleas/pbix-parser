@@ -179,7 +179,7 @@ pub fn decode_compressed_string_page(
     // VertiPaq stores the compressed bitstream as 16-bit LE words; swapping adjacent
     // byte pairs yields a contiguous big-endian MSB-first bitstream.
     let mut swapped = compressed.to_vec();
-    for pair in swapped.chunks_exact_mut(2) {
+    for pair in swapped.as_chunks_mut::<2>().0 {
         pair.swap(0, 1);
     }
 
@@ -203,8 +203,11 @@ pub fn decode_compressed_string_page(
         let s = if is_general {
             let even_len = raw_bytes.len() & !1;
             let units: Vec<u16> = raw_bytes[..even_len]
-                .chunks_exact(2)
-                .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_le_bytes)
                 .collect();
             String::from_utf16_lossy(&units)
         } else if charset_byte == 0 {

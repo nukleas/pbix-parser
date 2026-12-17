@@ -496,7 +496,7 @@ fn decode_serial_value(
         }
         8 => SqliteValue::Integer(0),
         9 => SqliteValue::Integer(1),
-        n if n >= 12 && n % 2 == 0 => {
+        n if n >= 12 && n.is_multiple_of(2) => {
             let len = usize::try_from((n - 12) / 2)
                 .map_err(|_| Error::InvalidSqlite("blob length overflow".into()))?;
             let s = take_slice(body_pos, len, "blob")?;
@@ -516,15 +516,21 @@ fn decode_sqlite_text(bytes: &[u8], encoding: u32) -> String {
     match encoding {
         2 => {
             let units: Vec<u16> = bytes
-                .chunks_exact(2)
-                .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_le_bytes)
                 .collect();
             String::from_utf16_lossy(&units)
         }
         3 => {
             let units: Vec<u16> = bytes
-                .chunks_exact(2)
-                .map(|c| u16::from_be_bytes([c[0], c[1]]))
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .copied()
+                .map(u16::from_be_bytes)
                 .collect();
             String::from_utf16_lossy(&units)
         }

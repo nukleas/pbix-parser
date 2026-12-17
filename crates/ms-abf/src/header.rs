@@ -169,14 +169,17 @@ pub(crate) fn decode_utf16le(bytes: &[u8]) -> Result<String> {
     } else {
         bytes
     };
-    if slice.len() % 2 != 0 {
+    if !slice.len().is_multiple_of(2) {
         return Err(Error::InvalidHeader(
             "odd byte length in UTF-16LE XML payload".into(),
         ));
     }
     let units: Vec<u16> = slice
-        .chunks_exact(2)
-        .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .copied()
+        .map(u16::from_le_bytes)
         .collect();
     String::from_utf16(&units).map_err(|err| Error::InvalidHeader(err.to_string()))
 }
